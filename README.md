@@ -249,9 +249,13 @@ php artisan qwentry:watch    # terminal 2
 ## Testing
 
 ```bash
-# Core 
+# Core
 vendor/bin/phpunit
 
 # UI 
 cd ui && vendor/bin/phpunit
 ```
+
+## License
+
+MIT
