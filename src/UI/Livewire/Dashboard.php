@@ -1,6 +1,6 @@
 <?php
 
-namespace Qwentry\QwentryUI\Livewire;
+namespace Qwentry\Qwentry\UI\Livewire;
 
 use Livewire\Attributes\Layout;
 use Livewire\Component;

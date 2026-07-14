@@ -2,18 +2,11 @@
 
 (Queue Worker Sentry)
 
-A minimal, real-time monitoring tool for Laravel queue workers. Install a package, optionally run a migration, and see what your workers are doing.
+A minimal, real-time monitoring tool for Laravel queue workers. Install one package, optionally run a migration, and see what your workers are doing — via CLI, a JSON API, or a Livewire dashboard.
 
 Qwentry listens to Laravel's native queue events — no changes to your job classes, no separate daemon to run. Works with any queue driver (database, Redis, SQS, Beanstalkd, etc.).
 
-| Package | Description |
-|---|---|
-| `qwentry/qwentry` | Core — event listeners, storage, CLI, JSON API |
-| `qwentry/qwentry-ui` | Dashboard add-on (Livewire + Tailwind) |
-
 ## Installation
-
-### CLI only
 
 ```bash
 composer require qwentry/qwentry
@@ -36,19 +29,15 @@ php artisan vendor:publish --tag=qwentry-migrations
 php artisan migrate
 ```
 
-Try it:
+### Dashboard (optional)
+
+The dashboard requires Livewire:
 
 ```bash
-php artisan qwentry:watch
+composer require livewire/livewire
 ```
 
-### CLI + dashboard
-
-```bash
-composer require qwentry/qwentry qwentry/qwentry-ui
-```
-
-Same driver setup as above, then visit `/qwentry`. Remember to add auth middleware before deploying.
+Then visit `/qwentry`. Remember to add auth middleware before deploying.
 
 ## Quick Start
 
@@ -78,9 +67,9 @@ $schedule->command('qwentry:status --alert')
 $schedule->command('qwentry:prune')->hourly();
 ```
 
-## API
+## JSON API
 
-The core package exposes a JSON endpoint for building custom dashboards.
+A JSON endpoint is available by default:
 
 ```
 GET /qwentry/snapshot
@@ -129,7 +118,6 @@ Response:
 Poll the JSON endpoint from any frontend:
 
 ```js
-// Vanilla JS
 async function fetchSnapshot() {
     const res = await fetch('/qwentry/snapshot');
     return await res.json();
@@ -138,22 +126,7 @@ async function fetchSnapshot() {
 setInterval(fetchSnapshot, 3000);
 ```
 
-```php
-// Livewire component
-public SnapshotData $data;
-
-public function mount(): void
-{
-    $this->refresh();
-}
-
-public function refresh(): void
-{
-    $this->data = app(SnapshotStore::class)->getSnapshot();
-}
-```
-
-You can also use `SnapshotStore` directly in any PHP code:
+Or use `SnapshotStore` directly in PHP:
 
 ```php
 use Qwentry\Qwentry\Support\Contracts\SnapshotStore;
@@ -169,8 +142,6 @@ print_r($snapshot->recentJobs); // array
 ```
 
 ## Configuration
-
-### Core (`config/qwentry.php`)
 
 | Key | Env var | Default | Description |
 |---|---|---|---|
@@ -188,7 +159,13 @@ print_r($snapshot->recentJobs); // array
 | `api.path` | `QWENTRY_API_PATH` | `qwentry/snapshot` | JSON API endpoint path (set to `false` to disable) |
 | `api.middleware` | — | `['api']` | Middleware for the JSON API endpoint |
 
-### Dashboard (`config/qwentry-ui.php`)
+### Dashboard config (`config/qwentry-ui.php`)
+
+Publish with:
+
+```bash
+php artisan vendor:publish --tag=qwentry-ui-config
+```
 
 | Key | Env var | Default | Description |
 |---|---|---|---|
@@ -227,33 +204,12 @@ The JSON API uses `['api']` middleware by default. Add your own auth:
 | History | Everything until pruned | Rolling window (200 events) |
 | Best for | Historical data, queryable | Minimal installs, ephemeral filesystems |
 
-## Local Development
-
-```json
-{
-    "repositories": [
-        { "type": "path", "url": "../qwentry" },
-        { "type": "path", "url": "../qwentry/ui" }
-    ]
-}
-```
-
-```bash
-composer require qwentry/qwentry:* qwentry/qwentry-ui:*
-php artisan vendor:publish --tag=qwentry-migrations
-php artisan migrate
-php artisan queue:work       # terminal 1
-php artisan qwentry:watch    # terminal 2
-```
-
 ## Testing
 
 ```bash
-# Core
-vendor/bin/phpunit
+vendor/bin/phpunit --testsuite Qwentry
 
-# UI 
-cd ui && vendor/bin/phpunit
+vendor/bin/phpunit --testsuite QwentryUI
 ```
 
 ## License

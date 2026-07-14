@@ -1,16 +1,16 @@
 <?php
 
-namespace Qwentry\QwentryUI;
+namespace Qwentry\Qwentry\UI;
 
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Livewire\Livewire;
 
-class QwentryUIServiceProvider extends ServiceProvider
+class UIServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->mergeConfigFrom(__DIR__ . '/../config/qwentry-ui.php', 'qwentry-ui');
+        $this->mergeConfigFrom(__DIR__ . '/../../config/qwentry-ui.php', 'qwentry-ui');
     }
 
     public function boot(): void
@@ -22,9 +22,9 @@ class QwentryUIServiceProvider extends ServiceProvider
 
     private function registerViews(): void
     {
-        $this->loadViewsFrom(__DIR__ . '/../resources/views', 'qwentry-ui');
+        $this->loadViewsFrom(__DIR__ . '/../../resources/views', 'qwentry-ui');
 
-        Livewire::component('qwentry-dashboard', \Qwentry\QwentryUI\Livewire\Dashboard::class);
+        Livewire::component('qwentry-dashboard', \Qwentry\Qwentry\UI\Livewire\Dashboard::class);
     }
 
     private function registerRoutes(): void
@@ -42,7 +42,7 @@ class QwentryUIServiceProvider extends ServiceProvider
             'as' => 'qwentry.',
             'middleware' => $middleware,
         ], function (): void {
-            Route::get('/', \Qwentry\QwentryUI\Livewire\Dashboard::class)
+            Route::get('/', \Qwentry\Qwentry\UI\Livewire\Dashboard::class)
                 ->name('dashboard');
         });
     }
@@ -54,11 +54,11 @@ class QwentryUIServiceProvider extends ServiceProvider
         }
 
         $this->publishes([
-            __DIR__ . '/../config/qwentry-ui.php' => config_path('qwentry-ui.php'),
+            __DIR__ . '/../../config/qwentry-ui.php' => config_path('qwentry-ui.php'),
         ], 'qwentry-ui-config');
 
         $this->publishes([
-            __DIR__ . '/../resources/dist/qwentry-ui.css' => public_path('vendor/qwentry-ui/qwentry-ui.css'),
+            __DIR__ . '/../../resources/dist/qwentry-ui.css' => public_path('vendor/qwentry-ui/qwentry-ui.css'),
         ], 'qwentry-ui-assets');
     }
 }

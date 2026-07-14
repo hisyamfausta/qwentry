@@ -1,6 +1,6 @@
 <?php
 
-namespace Qwentry\QwentryUI\Tests;
+namespace Qwentry\Qwentry\Tests\UI;
 
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +42,6 @@ class DashboardTest extends TestCase
     {
         $response = $this->get('/qwentry');
 
-        $response->assertSeeLivewire(\Qwentry\QwentryUI\Livewire\Dashboard::class);
+        $response->assertSeeLivewire(\Qwentry\Qwentry\UI\Livewire\Dashboard::class);
     }
 }

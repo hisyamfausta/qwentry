@@ -28,6 +28,8 @@ class QwentryServiceProvider extends ServiceProvider
         });
 
         $this->app->singleton(QueueEventSubscriber::class);
+
+        $this->registerUI();
     }
 
     public function boot(): void
@@ -36,6 +38,15 @@ class QwentryServiceProvider extends ServiceProvider
         $this->registerCommands();
         $this->registerEventSubscription();
         $this->registerApiRoute();
+    }
+
+    private function registerUI(): void
+    {
+        if (! class_exists(\Livewire\LivewireManager::class)) {
+            return;
+        }
+
+        $this->app->register(\Qwentry\Qwentry\UI\UIServiceProvider::class);
     }
 
     private function enforceConfigBounds(): void
@@ -56,8 +67,16 @@ class QwentryServiceProvider extends ServiceProvider
         ], 'qwentry-config');
 
         $this->publishes([
+            __DIR__ . '/../config/qwentry-ui.php' => config_path('qwentry-ui.php'),
+        ], 'qwentry-ui-config');
+
+        $this->publishes([
             __DIR__ . '/../database/migrations/' => database_path('migrations'),
         ], 'qwentry-migrations');
+
+        $this->publishes([
+            __DIR__ . '/../resources/dist/qwentry-ui.css' => public_path('vendor/qwentry-ui/qwentry-ui.css'),
+        ], 'qwentry-ui-assets');
     }
 
     private function registerCommands(): void

@@ -5,5 +5,4 @@ context/
 /.phpunit.result.cache
 /phpstan.neon.local
 *.db
-ui/vendor
-ui/composer.lock
+node_modules/

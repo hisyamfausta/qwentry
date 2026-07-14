@@ -9,6 +9,10 @@
     <testsuites>
         <testsuite name="Qwentry">
             <directory>tests</directory>
+            <exclude>tests/UI</exclude>
+        </testsuite>
+        <testsuite name="QwentryUI">
+            <directory>tests/UI</directory>
         </testsuite>
     </testsuites>
 

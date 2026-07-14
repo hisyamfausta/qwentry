@@ -1,11 +1,11 @@
 <?php
 
-namespace Qwentry\QwentryUI\Tests;
+namespace Qwentry\Qwentry\Tests\UI;
 
-use Orchestra\Testbench\TestCase as BaseTestCase;
 use Livewire\LivewireServiceProvider;
+use Orchestra\Testbench\TestCase as BaseTestCase;
 use Qwentry\Qwentry\QwentryServiceProvider;
-use Qwentry\QwentryUI\QwentryUIServiceProvider;
+use Qwentry\Qwentry\UI\UIServiceProvider;
 
 abstract class TestCase extends BaseTestCase
 {
@@ -14,7 +14,7 @@ abstract class TestCase extends BaseTestCase
         return [
             LivewireServiceProvider::class,
             QwentryServiceProvider::class,
-            QwentryUIServiceProvider::class,
+            UIServiceProvider::class,
         ];
     }
 
@@ -32,6 +32,6 @@ abstract class TestCase extends BaseTestCase
 
     protected function defineDatabaseMigrations(): void
     {
-        $this->loadMigrationsFrom(__DIR__ . '/../vendor/qwentry/qwentry/database/migrations');
+        $this->loadMigrationsFrom(__DIR__ . '/../../database/migrations');
     }
 }
