@@ -1,0 +1,11 @@
+{
+    "name": "qwentry-ui",
+    "private": true,
+    "scripts": {
+        "dev": "npx tailwindcss -i resources/css/app.css -o resources/dist/qwentry-ui.css --watch",
+        "build": "npx tailwindcss -i resources/css/app.css -o resources/dist/qwentry-ui.css --minify"
+    },
+    "devDependencies": {
+        "tailwindcss": "^3.4"
+    }
+}

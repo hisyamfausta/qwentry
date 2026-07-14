@@ -1,0 +1,9 @@
+context/
+/vendor
+/composer.lock
+/.phpunit.cache
+/.phpunit.result.cache
+/phpstan.neon.local
+*.db
+ui/vendor
+ui/composer.lock
